@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyScope — Privacy Policy</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+<div id="page">
+
+  <header class="about-header">
+    <div class="header-inner">
+      <img src="imag/icon48.png" alt="" class="header-logo" onerror="this.style.display='none'">
+      <div>
+        <h1>PrivacyScope</h1>
+        <p class="header-sub">Privacy Policy — Last updated April 2026</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="notice-block green">
+        <span class="notice-icon">🔒</span>
+        <div>
+          <p><strong>Short version:</strong> PrivacyScope does not collect, store, or transmit any personal data.
+          All analysis runs locally on your device. Your extension list never leaves your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What data we access</h2>
+      <p class="section-intro">
+        PrivacyScope reads your installed browser extensions using Chrome's built-in
+        <code>management</code> API. This gives us access to each extension's name, version,
+        permissions, and enabled/disabled status — the same information visible at
+        <code>chrome://extensions</code>.
+      </p>
+      <p class="section-intro">
+        We do not access your browsing history, web page content, form data, passwords,
+        cookies, files, or any other personal information.
+      </p>
+    </section>
+
+    <section>
+      <h2>How we use this data</h2>
+      <p class="section-intro">
+        Extension metadata is analyzed locally to produce a privacy risk score and
+        plain-language flags. Results are stored in <code>chrome.storage.local</code>
+        on your device only, so the popup can display them without re-scanning every time.
+      </p>
+      <p class="section-intro">
+        When you visit a Chrome Web Store extension detail page, PrivacyScope downloads
+        that extension's package from Google's servers (<code>clients2.google.com</code>)
+        to analyze its manifest before you install it. This request is made directly to
+        Google — no intermediary server is involved.
+      </p>
+    </section>
+
+    <section>
+      <h2>Data we do NOT collect</h2>
+      <div class="limit-list">
+        <div class="limit-item">
+          <strong>No personal data.</strong>
+          PrivacyScope does not collect names, email addresses, IP addresses, device identifiers,
+          or any other information that could identify you.
+        </div>
+        <div class="limit-item">
+          <strong>No analytics or telemetry.</strong>
+          PrivacyScope makes no analytics calls, telemetry requests, or usage tracking of any kind.
+        </div>
+        <div class="limit-item">
+          <strong>No data sharing.</strong>
+          We do not sell, share, or transmit any data to any third party or server we operate.
+        </div>
+        <div class="limit-item">
+          <strong>No browsing history or page content.</strong>
+          PrivacyScope holds zero host permissions for arbitrary websites and cannot read
+          web page content from any site you visit.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>External requests</h2>
+      <p class="section-intro">
+        The only external requests PrivacyScope makes are to Google's extension update servers:
+      </p>
+      <div class="limit-list">
+        <div class="limit-item">
+          <strong><code>clients2.google.com</code></strong> —
+          Google's CRX download and update manifest server. Used to download extension packages
+          for pre-install analysis when you browse the Chrome Web Store.
+          This is the same server Chrome itself uses to install and update extensions.
+        </div>
+        <div class="limit-item">
+          <strong><code>clients2.googleusercontent.com</code>, <code>storage.googleapis.com</code>,
+          <code>dl.google.com</code></strong> —
+          Google CDN endpoints where CRX packages may be hosted.
+          Requests are made only when you visit a Chrome Web Store extension detail page.
+        </div>
+      </div>
+      <p class="section-intro" style="margin-top:14px">
+        All other network activity is blocked by design — PrivacyScope requests no permissions
+        to access any other host.
+      </p>
+    </section>
+
+    <section>
+      <h2>Local storage</h2>
+      <p class="section-intro">
+        PrivacyScope stores the following data locally in your browser using
+        <code>chrome.storage.local</code> and <code>chrome.storage.session</code>:
+      </p>
+      <div class="limit-list">
+        <div class="limit-item">
+          <strong>Scan results</strong> (<code>psResults</code>, <code>psSummary</code>) —
+          The most recent scan output. Stored so the popup can display results instantly
+          without re-scanning. Cleared and replaced on each new scan.
+        </div>
+        <div class="limit-item">
+          <strong>Permission snapshot</strong> (<code>psPermSnapshot</code>) —
+          A record of each extension's permissions from your last scan.
+          Used only to detect when an extension has gained new permissions since your last scan.
+        </div>
+        <div class="limit-item">
+          <strong>Trusted extensions</strong> (<code>psTrusted</code>) —
+          A list of extension IDs you have manually marked as trusted.
+          Stored so trusted status persists between browser sessions.
+        </div>
+        <div class="limit-item">
+          <strong>CWS pre-install results</strong> (<code>cws_tab_*</code>) —
+          Temporary scan results for extensions you are viewing on the Chrome Web Store.
+          Stored in session storage only — automatically cleared when the tab is closed
+          or the browser session ends.
+        </div>
+      </div>
+      <p class="section-intro" style="margin-top:14px">
+        None of this data leaves your device.
+      </p>
+    </section>
+
+    <section>
+      <h2>Permissions we request and why</h2>
+      <div class="limit-list">
+        <div class="limit-item">
+          <strong><code>management</code></strong> —
+          Required to read the list of installed extensions and their declared permissions.
+          This is the core function of PrivacyScope.
+        </div>
+        <div class="limit-item">
+          <strong><code>storage</code></strong> —
+          Required to persist scan results, trusted extension IDs, and the permission snapshot
+          between browser sessions.
+        </div>
+        <div class="limit-item">
+          <strong><code>webNavigation</code></strong> —
+          Required to detect when you navigate to a Chrome Web Store extension detail page,
+          so the pre-install badge can be shown.
+        </div>
+        <div class="limit-item">
+          <strong>Host permissions for Google servers</strong> —
+          Required to download extension packages from Google's CRX distribution CDN
+          for pre-install analysis. Without these, the CWS badge feature cannot function.
+          These hosts are all operated by Google and serve no purpose other than CRX distribution.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p class="section-intro">
+        If this privacy policy changes materially, the updated version will be included with
+        the next extension update published to the Chrome Web Store.
+        The "Last updated" date at the top of this page will reflect the most recent revision.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p class="section-intro">
+        Questions about this privacy policy or PrivacyScope's data practices can be submitted
+        via the Chrome Web Store support page for this extension.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="about-footer">
+    <span>PrivacyScope v1.1.0</span>
+    <a href="about.html">About &amp; How it works</a>
+  </footer>
+
+</div>
+</body>
+</html>

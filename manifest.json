@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "PrivacyScope",
+  "version": "1.1.0",
+  "description": "Scan your installed extensions for privacy risks and data exfiltration. Instantly see which extensions can read your passwords, cookies, and browsing history.",
+  "permissions": [
+    "management",
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://clients2.google.com/*",
+    "https://clients2.googleusercontent.com/*",
+    "https://dl.google.com/*",
+    "https://dl.googleusercontent.com/*",
+    "https://storage.googleapis.com/*",
+    "https://update.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "imag/icon16.png",
+      "32":  "imag/icon32.png",
+      "48":  "imag/icon48.png",
+      "128": "imag/icon128.png"
+    },
+    "default_title": "PrivacyScope — Extension Privacy Scanner"
+  },
+  "icons": {
+    "16":  "imag/icon16.png",
+    "32":  "imag/icon32.png",
+    "48":  "imag/icon48.png",
+    "128": "imag/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["about.html", "about.css", "privacy.html", "imag/icon32.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

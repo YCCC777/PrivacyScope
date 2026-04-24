@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About PrivacyScope</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+<div id="page">
+
+  <header class="about-header">
+    <div class="header-inner">
+      <img src="imag/icon48.png" alt="" class="header-logo" onerror="this.style.display='none'">
+      <div>
+        <h1>PrivacyScope</h1>
+        <p class="header-sub">Extension Privacy Scanner — How it works</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Own privacy first ── -->
+    <section>
+      <div class="notice-block green">
+        <span class="notice-icon">🔒</span>
+        <div>
+          <p><strong>PrivacyScope never contacts any server we operate.</strong>
+          All analysis runs locally using Chrome's built-in extension management API —
+          the same data source as <code>chrome://extensions</code>.
+          Your extension list never leaves your device.</p>
+          <p>The only external requests PrivacyScope ever makes are to <code>clients2.google.com</code> —
+          Google's own CRX download server — when you visit a Chrome Web Store detail page.
+          This is the same server Chrome uses to install extensions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How it works ── -->
+    <section>
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Read declared permissions</strong>
+            <p>Every extension ships with a public <code>manifest.json</code> listing every permission
+            it requests. PrivacyScope reads this via Chrome's <code>management</code> API —
+            no special access needed. You can see the same data at
+            <code>chrome://extensions</code> → Details → Permissions.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Score by harm potential</strong>
+            <p>Each permission is assigned a risk score based on what it enables.
+            An extension that can read every website plus access your cookies
+            scores far higher than one that only uses <code>storage</code>.
+            Dangerous combinations — like <code>&lt;all_urls&gt;</code> with <code>webRequest</code> —
+            add a bonus penalty.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Translate into plain English</strong>
+            <p>Technical permission names are converted to plain descriptions of what they
+            actually enable — no jargon. The flags you see in the popup map
+            directly to specific permissions in the manifest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Score breakdown ── -->
+    <section>
+      <h2>Score breakdown</h2>
+      <p class="section-intro">
+        Each flag in the popup corresponds to a specific manifest permission.
+        You can verify any flag yourself: open the Chrome Web Store listing and check
+        the <strong>Permissions</strong> tab — it lists exactly what the extension declared.
+      </p>
+
+      <h3>High-risk permissions</h3>
+      <div class="perm-list">
+        <div class="perm-row r-critical">
+          <div class="pr-name"><code>&lt;all_urls&gt;</code></div>
+          <div class="pr-desc">Can read and modify every website you visit — including banking, email, and medical sites</div>
+          <div class="pr-score">+20–35</div>
+        </div>
+        <div class="perm-row r-critical">
+          <div class="pr-name"><code>cookies</code></div>
+          <div class="pr-desc">Can read your login sessions. Combined with broad site access, enables impersonation on any site you're logged into</div>
+          <div class="pr-score">+25</div>
+        </div>
+        <div class="perm-row r-critical">
+          <div class="pr-name"><code>debugger</code></div>
+          <div class="pr-desc">Developer-level browser control — can intercept all requests and read any page in full</div>
+          <div class="pr-score">+30</div>
+        </div>
+        <div class="perm-row r-critical">
+          <div class="pr-name"><code>nativeMessaging</code></div>
+          <div class="pr-desc">Can communicate with programs installed on your computer, outside the browser sandbox</div>
+          <div class="pr-score">+30</div>
+        </div>
+        <div class="perm-row r-critical">
+          <div class="pr-name"><code>proxy</code></div>
+          <div class="pr-desc">Can reroute all your internet traffic through an arbitrary server</div>
+          <div class="pr-score">+30</div>
+        </div>
+        <div class="perm-row r-high">
+          <div class="pr-name"><code>history</code></div>
+          <div class="pr-desc">Can see every URL you have ever visited</div>
+          <div class="pr-score">+20</div>
+        </div>
+        <div class="perm-row r-high">
+          <div class="pr-name"><code>webRequest</code> + broad host</div>
+          <div class="pr-desc">Can intercept every network request — including form submissions and login credentials</div>
+          <div class="pr-score">+35</div>
+        </div>
+        <div class="perm-row r-high">
+          <div class="pr-name"><code>clipboardRead</code></div>
+          <div class="pr-desc">Can silently read anything you copy — including passwords and credit card numbers</div>
+          <div class="pr-score">+15</div>
+        </div>
+      </div>
+
+      <h3>Medium-risk permissions</h3>
+      <div class="perm-list">
+        <div class="perm-row r-medium">
+          <div class="pr-name"><code>tabs</code></div>
+          <div class="pr-desc">Can see the titles and full URLs of all your open tabs</div>
+          <div class="pr-score">+10</div>
+        </div>
+        <div class="perm-row r-medium">
+          <div class="pr-name"><code>browsingData</code></div>
+          <div class="pr-desc">Can delete your browsing history, cookies, and saved passwords</div>
+          <div class="pr-score">+10</div>
+        </div>
+        <div class="perm-row r-medium">
+          <div class="pr-name"><code>downloads</code></div>
+          <div class="pr-desc">Can see and manage your downloaded files</div>
+          <div class="pr-score">+10</div>
+        </div>
+        <div class="perm-row r-medium">
+          <div class="pr-name"><code>sessions</code></div>
+          <div class="pr-desc">Can see and restore your open tabs and browsing sessions</div>
+          <div class="pr-score">+10</div>
+        </div>
+      </div>
+
+      <h3>Risk levels</h3>
+      <div class="level-list">
+        <div class="level-row">
+          <span class="level-badge critical">Action needed</span>
+          <span>Score ≥ 60 — Security-flagged, or a dangerous permission combination (e.g. <code>&lt;all_urls&gt;</code> + <code>cookies</code> + <code>webRequest</code>)</span>
+        </div>
+        <div class="level-row">
+          <span class="level-badge high">Review recommended</span>
+          <span>Score 35–59 — High capability. Meaningful access to your data. Research before trusting.</span>
+        </div>
+        <div class="level-row">
+          <span class="level-badge medium">Worth knowing</span>
+          <span>Score 15–34 — Some sensitive access. No immediate action needed.</span>
+        </div>
+        <div class="level-row">
+          <span class="level-badge low">Looks safe</span>
+          <span>Score &lt; 15 — Minimal permissions. Low privacy risk.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How to investigate ── -->
+    <section id="investigate">
+      <h2>How to investigate a flagged extension</h2>
+      <p class="section-intro">
+        When PrivacyScope flags an extension, here is exactly what to look for — in order of effort:
+      </p>
+      <ol class="investigate-list">
+        <li>
+          <div>
+            <strong>Check the Permissions tab on the Chrome Web Store listing.</strong>
+            <p>Every CWS page has a "Permissions" section. It should match what PrivacyScope shows.
+            If an extension claims to be a simple tool but requests <code>&lt;all_urls&gt;</code>, that's a red flag.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Check the Privacy practices tab.</strong>
+            <p>Extensions that collect or transmit data are required to disclose it here.
+            No privacy policy on an extension with broad permissions is a serious warning sign.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Search for "[extension name] privacy" or "[extension name] data collection".</strong>
+            <p>Security researchers frequently document extension misbehavior. A 30-second search often
+            reveals prior incidents or community reports.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Check the developer's identity.</strong>
+            <p>An extension from Google, Mozilla, or a known company with a real website is
+            meaningfully different from an anonymous publisher with no web presence.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Look for the source code.</strong>
+            <p>Many legitimate extensions are open source. A linked GitHub repository means
+            researchers can and do audit what the code actually does.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Check CWS review count and recency.</strong>
+            <p>A large number of genuine reviews (not a sudden spike of 5-star ratings)
+            suggests an extension with real accountability to its users.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ── Limitations ── -->
+    <section>
+      <h2>Limitations</h2>
+      <div class="limit-list">
+        <div class="limit-item">
+          <strong>Permissions ≠ behavior.</strong>
+          PrivacyScope shows what an extension <em>could</em> do — not what it <em>is</em> doing.
+          uBlock Origin requests <code>&lt;all_urls&gt;</code> and scores "Review recommended."
+          That's technically correct and practically fine. A high score means <em>investigate</em>, not <em>uninstall immediately</em>.
+        </div>
+        <div class="limit-item">
+          <strong>The security-flagged list is small by design.</strong>
+          We only include extensions where harmful behavior has been reported in independent, published security research. Suspicion is not enough.
+        </div>
+        <div class="limit-item">
+          <strong>AI detection has false positives.</strong>
+          Extensions with "translate," "grammar," or "chat" in their name receive deeper AI-path scoring
+          even if they predate modern AI tools. The analysis is still valid — they're simply scored more carefully.
+        </div>
+        <div class="limit-item">
+          <strong>CWS pre-install scanning depends on package availability.</strong>
+          The badge shown when browsing the Chrome Web Store downloads the extension package to read its manifest.
+          If the package cannot be fetched (network error, regional restriction, or unusual packaging),
+          the badge shows <strong>?</strong> — meaning "could not scan," not "safe."
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Developer ── -->
+    <section>
+      <h2>About the developer</h2>
+      <div class="dev-card">
+        <a href="https://yccc777.github.io/risa-studio/" target="_blank" rel="noopener" class="dev-logo-link">
+          <img src="imag/Risa_Studio_logo.png" alt="Risa Studio" class="dev-logo">
+        </a>
+        <div class="dev-info">
+          <a href="https://yccc777.github.io/risa-studio/" target="_blank" rel="noopener" class="dev-name">Risa Studio ↗</a>
+          <div class="dev-desc">
+            Independent developer building tools that fix information asymmetry — giving users
+            the data that was always there but never surfaced clearly.
+          </div>
+        </div>
+      </div>
+      <div class="scope-series">
+        <div class="scope-label">Part of the Scope series</div>
+        <div class="scope-list">
+          <a class="scope-item active" href="#">
+            <img src="imag/icon48.png" alt="" class="scope-img">
+            <span class="scope-name">PrivacyScope</span>
+            <span class="scope-desc">Extension privacy scanner</span>
+          </a>
+          <a class="scope-item" href="https://chromewebstore.google.com/detail/rentscope/lhgggajcahibbnifenmmnbjlinpldiea" target="_blank" rel="noopener">
+            <img src="imag/RentScope_con128.png" alt="" class="scope-img">
+            <span class="scope-name">RentScope</span>
+            <span class="scope-desc">Fair rent on Zillow &amp; Apartments.com</span>
+          </a>
+          <a class="scope-item" href="https://chromewebstore.google.com/detail/carscope/bgngcnkdeegfjgfblhdkiclomcneiaoj" target="_blank" rel="noopener">
+            <img src="imag/CarScope_icon128.png" alt="" class="scope-img">
+            <span class="scope-name">CarScope</span>
+            <span class="scope-desc">Used car pricing &amp; recall check</span>
+          </a>
+          <a class="scope-item" href="https://chromewebstore.google.com/detail/stayscope/khmhjiafkapmhakmpfcgmgikkffejnpm" target="_blank" rel="noopener">
+            <img src="imag/StayScope_icon128.png" alt="" class="scope-img">
+            <span class="scope-name">StayScope</span>
+            <span class="scope-desc">Neighborhood search for Airbnb &amp; Booking</span>
+          </a>
+          <a class="scope-item" href="https://chromewebstore.google.com/detail/jobscope/lnkcahmoclihapgokdjakfjjnlhcmgfe" target="_blank" rel="noopener">
+            <img src="imag/JobScope_icon128.png" alt="" class="scope-img">
+            <span class="scope-name">JobScope</span>
+            <span class="scope-desc">H-1B salary data on LinkedIn &amp; job boards</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Support ── -->
+    <section class="support-section" id="support">
+      <h2>Support this project</h2>
+      <p class="section-intro">
+        PrivacyScope is free and will stay free. If it's helped you avoid a risky extension,
+        a coffee keeps the project going. ☕
+      </p>
+      <div class="kofi-card">
+        <a href="https://ko-fi.com/risa_studio" target="_blank" rel="noopener" class="kofi-qr-link">
+          <img src="imag/qrcode_kofi.webp" alt="Ko-fi QR code" class="kofi-qr"
+               onerror="this.style.display='none';document.querySelector('.kofi-qr-fallback').style.display='flex'">
+          <div class="kofi-qr-fallback">☕</div>
+        </a>
+        <div class="kofi-details">
+          <div class="kofi-name">Ko-fi</div>
+          <a class="kofi-link" href="https://ko-fi.com/risa_studio" target="_blank" rel="noopener">
+            ko-fi.com/risa_studio
+          </a>
+          <p class="kofi-note">One-time or monthly — no account needed.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="about-footer">
+    <span>PrivacyScope v1.1.0 · Risa Studio</span>
+    <a href="privacy.html" target="_blank">Privacy Policy</a>
+  </footer>
+
+</div>
+</body>
+</html>

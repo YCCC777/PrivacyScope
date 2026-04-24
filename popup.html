@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyScope</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <header id="ps-header">
+      <div class="header-left">
+        <img src="imag/icon32.png" alt="" class="header-icon" onerror="this.style.display='none'">
+        <div class="header-text">
+          <span class="header-title">PrivacyScope</span>
+          <span class="header-sub">Extension Privacy Scanner</span>
+        </div>
+      </div>
+      <button id="btn-rescan" class="btn-rescan" title="Re-scan now">↻</button>
+    </header>
+
+  <div id="cws-banner" style="display:none"></div>
+
+    <div id="malicious-banner" class="malicious-banner hidden">
+      🚨 <strong>Security-flagged extension detected.</strong> See details below.
+    </div>
+
+    <div id="perm-change-banner" class="perm-change-banner hidden"></div>
+
+    <div id="summary-bar" class="summary-bar hidden">
+      <div class="s-item critical" id="s-critical"><span class="s-num">0</span><span class="s-label">Critical</span></div>
+      <div class="s-item high"     id="s-high">    <span class="s-num">0</span><span class="s-label">High</span></div>
+      <div class="s-item medium"   id="s-medium">  <span class="s-num">0</span><span class="s-label">Medium</span></div>
+      <div class="s-item safe"     id="s-safe">    <span class="s-num">0</span><span class="s-label">Safe</span></div>
+    </div>
+
+    <div class="controls">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="ai">AI</button>
+        <button class="filter-tab" data-filter="critical">Action needed</button>
+        <button class="filter-tab" data-filter="high">Review+</button>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <span class="disclaimer-icon">ℹ️</span>
+      <span id="disclaimer-body">Shows what extensions <strong>could</strong> access — not what they're doing.</span>
+      <button id="disclaimer-toggle" class="disclaimer-more">Learn more ▸</button>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <span>Scanning extensions…</span>
+    </div>
+
+    <div id="empty-state" class="empty-state hidden">
+      ✅ All clear — no risky extensions found.
+    </div>
+
+    <div id="ext-list" class="ext-list hidden"></div>
+
+    <footer id="ps-footer">
+      <span id="scan-time" class="footer-muted"></span>
+      <div class="footer-links">
+        <a id="about-link" href="#" class="footer-link">About</a>
+        <span class="footer-sep">·</span>
+        <a id="support-link" href="#" class="footer-link">Support ☕</a>
+      </div>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
