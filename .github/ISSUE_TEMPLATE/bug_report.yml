@@ -1,0 +1,80 @@
+name: Bug Report
+description: Something isn't working correctly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as you can.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which feature is affected?
+      options:
+        - Installed extension scan (popup)
+        - CWS pre-install badge
+        - About page
+        - Risk score seems wrong
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly. What did you expect to happen, and what actually happened?
+      placeholder: "e.g. The badge shows ? for every extension I visit on the Chrome Web Store"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click on ...
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: extension
+    attributes:
+      label: Which extension triggered the issue? (if applicable)
+      description: Extension name and Chrome Web Store URL, if the bug is about a specific extension being scanned incorrectly.
+      placeholder: "e.g. uBlock Origin — https://chromewebstore.google.com/detail/ublock-origin/..."
+
+  - type: input
+    id: chrome_version
+    attributes:
+      label: Chrome version
+      placeholder: "e.g. 124.0.6367.82"
+    validations:
+      required: true
+
+  - type: input
+    id: extension_version
+    attributes:
+      label: PrivacyScope version
+      description: Found in chrome://extensions → PrivacyScope → Details
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Service Worker console errors (if any)
+      description: |
+        Go to chrome://extensions → PrivacyScope → Service Worker → Console.
+        Paste any relevant errors here.
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, additional context, etc.

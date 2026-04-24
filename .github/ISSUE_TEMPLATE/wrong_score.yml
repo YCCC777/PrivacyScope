@@ -1,0 +1,66 @@
+name: Wrong Risk Score
+description: An extension is scored too high or too low
+labels: ["scoring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PrivacyScope scores extensions based on their **declared permissions** — not their actual behavior.
+        Before filing, please check the extension's Permissions tab on the Chrome Web Store to verify what it requests.
+
+  - type: input
+    id: extension_name
+    attributes:
+      label: Extension name
+      placeholder: "e.g. uBlock Origin"
+    validations:
+      required: true
+
+  - type: input
+    id: extension_url
+    attributes:
+      label: Chrome Web Store URL
+      placeholder: "https://chromewebstore.google.com/detail/..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: What's wrong with the score?
+      options:
+        - Scored too high (false positive — extension is safe)
+        - Scored too low (extension has more risk than shown)
+        - Wrong risk level label
+        - AI tag shown incorrectly
+        - AI tag missing when it should appear
+    validations:
+      required: true
+
+  - type: input
+    id: current_score
+    attributes:
+      label: Current score / risk level shown
+      placeholder: "e.g. 45 — Review recommended"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why do you think the score is wrong?
+      description: |
+        Explain why the current score doesn't reflect the extension's actual risk.
+        If this is a well-known trusted extension (e.g. from Google or Mozilla), mention that.
+      placeholder: "e.g. This is the official Google Translate extension with 10M+ users. The broad host access is needed for translation functionality, not data collection."
+    validations:
+      required: true
+
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Extension's declared permissions (from CWS Permissions tab)
+      description: List the permissions shown on the Chrome Web Store listing.
+      placeholder: |
+        - Read your browsing history
+        - Read and change all your data on all websites

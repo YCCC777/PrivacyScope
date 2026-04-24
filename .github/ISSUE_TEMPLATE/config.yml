@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Chrome Web Store Reviews
+    url: https://chromewebstore.google.com/detail/privacyscope
+    about: Leave a review or report a problem via the Chrome Web Store
+  - name: Risa Studio
+    url: https://yccc777.github.io/risa-studio/
+    about: Other extensions by Risa Studio
